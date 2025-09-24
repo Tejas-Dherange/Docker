@@ -1,0 +1,16 @@
+name: first-compose
+
+services:
+
+  backend:
+    build: 
+      context: .  # path to Dockerfile
+      dockerfile: Dockerfile  # name of Dockerfile
+    container_name: backend-image  #name of a container
+    ports:
+      - "3000:3000"
+    
+  db:
+     image: redis:latest  # it runs docker run -it --name redis-image redis:latest
+     container_name: redis-image
+
